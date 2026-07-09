@@ -1,6 +1,7 @@
 package com.aihelpdesk.entity;
 
 import com.aihelpdesk.enums.Priority;
+import com.aihelpdesk.enums.Status;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,9 @@ public class Ticket {
     @Column(name = "priority", nullable = false)
     @Enumerated(EnumType.STRING)
     private Priority priority;
+
+    @Enumerated(EnumType.STRING)
+    private Status status;
 
     private String userId;
 
