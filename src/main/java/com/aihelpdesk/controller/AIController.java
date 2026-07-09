@@ -13,7 +13,7 @@ public class AIController {
     private final AIService aiService;
 
     @PostMapping("/ask")
-    public String askAI(@RequestBody AIRequestDto aiRequestDto) {
-        return aiService.getAIResponse(aiRequestDto.getQuery());
+    public String askAI(@RequestBody AIRequestDto aiRequestDto, @RequestParam(value = "userId", required = false) String userId) {
+        return aiService.getAIResponse(aiRequestDto.getQuery(), userId);
     }
 }
